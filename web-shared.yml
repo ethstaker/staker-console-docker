@@ -1,0 +1,4 @@
+services:
+  staker-console:
+    ports:
+      - ${SHARE_IP:-}:${WEB_PORT}:3000/tcp
