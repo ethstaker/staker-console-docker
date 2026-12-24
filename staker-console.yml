@@ -9,6 +9,7 @@ x-logging: &logging
 services:
   staker-console:
     image: staker-console:local
+    pull_policy: never
     restart: "unless-stopped"
     build:
       context: ./staker-console
