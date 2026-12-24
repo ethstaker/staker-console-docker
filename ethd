@@ -69,8 +69,16 @@ version() {
       ;;
   esac
   case "${compose_file}" in
-    *deposit-backend*.yml* )
-      echo "deposit-backend loaded from Docker tag ${backend_tag}"
+    *deposit-backend-hoodi.yml* )
+      echo "deposit-backend-hoodi loaded from Docker tag ${backend_tag}"
+      __docompose exec deposit-backend-hoodi /deposit-backend -version
+      echo
+      ;;
+  esac
+  case "${compose_file}" in
+    *deposit-backend-mainnet.yml* )
+      echo "deposit-backend-mainnet loaded from Docker tag ${backend_tag}"
+      __docompose exec deposit-backend-hoodi /deposit-backend -version
       echo
       ;;
   esac
