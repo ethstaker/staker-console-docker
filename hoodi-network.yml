@@ -1,0 +1,6 @@
+services:
+  staker-console:
+    build:
+      args:
+        - VITE_HOODI_API_URL=${HOODI_API_URL}
+        - VITE_MAINNET_APP_URL=${MAINNET_APP_URL}

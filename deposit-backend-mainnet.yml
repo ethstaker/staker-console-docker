@@ -1,0 +1,24 @@
+x-logging: &logging
+  logging:
+    driver: ${LOG_DRIVER}
+    options:
+      max-size: ${LOG_MAX_SIZE}
+      max-file: ${LOG_MAX_FILE}
+      tag: ${LOG_TAG}
+
+services:
+  deposit-backend-mainnet:
+    image: ghcr.io/ethstaker/deposit-backend:${DEPOSIT_TAG}
+    restart: "unless-stopped"
+    command:
+      - -host
+      - 0.0.0.0
+      - -port
+      - "8080"
+      - -beacon-url
+      - ${MAINNET_CL_NODE}
+      - -log-level
+      - ${LOG_LEVEL}
+      - ${MAINNET_CL_API_KEY:+-api-key}
+      - ${MAINNET_CL_API_KEY:+${MAINNET_CL_API_KEY}}
+    <<: *logging

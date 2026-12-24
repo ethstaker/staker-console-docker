@@ -1,0 +1,27 @@
+x-logging: &logging
+  logging:
+    driver: ${LOG_DRIVER}
+    options:
+      max-size: ${LOG_MAX_SIZE}
+      max-file: ${LOG_MAX_FILE}
+      tag: ${LOG_TAG}
+
+services:
+  staker-console:
+    image: staker-console:local
+    restart: "unless-stopped"
+    build:
+      context: ./staker-console
+      dockerfile: Dockerfile.source
+      args:
+        - BUILD_TARGET=${CONSOLE_TAG:-main}
+        - SRC_REPO=${CONSOLE_REPO:-https://github.com/ethstaker/staker-console}
+        - VITE_APPKIT_PUBLIC_PROJECT_ID=${APPKIT_PUBLIC_PROJECT_ID}
+    <<: *logging
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.stakerconsole.entrypoints=web,websecure
+      - traefik.http.routers.stakerconsole.rule=Host(`${WEB_HOST}.${DOMAIN}`)
+      - traefik.http.routers.stakerconsole.tls.certresolver=letsencrypt
+      - traefik.http.services.stakerconsole.loadbalancer.server.port=3000
+      - logs.collect=true
