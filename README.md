@@ -21,7 +21,7 @@ The `./scond` script can be used as a quick-start:
 
 ## Changing networks or project ID
 
-Use exactly one of `hoodi-network.yml`, `main-network.yml` or `both-network.yml` in `COMPOSE_FILE` inside `.env`.
+Use exactly one of `hoodi-network.yml`, `mainnet-network.yml` or `both-network.yml` in `COMPOSE_FILE` inside `.env`.
 
 The AppKit project ID and the network URLs are built into the app. After changing any of them, or the network file, run
 `docker compose build staker-console` and then `./scond up`.
